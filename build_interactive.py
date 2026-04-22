@@ -1,4 +1,4 @@
-"""Generate an interactive HTML/Plotly.js visualization of a backtracking line search
+"""Generates an interactive HTML/Plotly.js visualization of a backtracking line search
 on a non-convex 2D surrogate of the power-flow mismatch.
 
 Run:   uv run python build_interactive.py [--n-iter 30] [--seed 17]
