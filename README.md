@@ -51,16 +51,9 @@ line-search/
 ├─ vendor/
 │  └─ plotly.min.js                       Vendored Plotly.js v2.35.2 (inlined at build).
 │
-├─ GNSMsg_SelfAttention_linesearch.py     Reference source code the simulation mirrors.
-├─ 1000030164.png                         Original reference diagram.
-│
-├─ line_search_animation.py               Legacy: matplotlib 3D GIF generator.
-├─ line_search_animation.gif              Legacy: generated 3D animation.
 ├─ line_search_plot.py                    Legacy: matplotlib static 2D PNG.
-├─ line_search_plot.png                   Legacy: generated 2D plot.
-│
-└─ _*.png                                 Scratch screenshots from development;
-                                          safe to delete.
+└─ line_search_plot.png                   Legacy: generated 2D plot.
+
 ```
 
 Runtime data flow:
@@ -295,36 +288,3 @@ only to make the line-search dynamics perceptible.
 
 ---
 
-## Customizing
-
-| Want to change …                          | Edit                                         |
-|-------------------------------------------|----------------------------------------------|
-| Number of iterations, seed, start point   | CLI flags — no code edit.                    |
-| The landscape shape                       | `F(x, y)` in `build_interactive.py`.         |
-| The candidate α set                       | `ALPHAS` in `build_interactive.py`.          |
-| The sufficient-decrease constant `c₁`     | `C1` in `build_interactive.py`.              |
-| The clamp bounds / angle wrap             | `V_MIN`, `V_MAX`, `clamp_wrap()`.            |
-| Marker sizes / colors                     | The Plotly trace definitions inside `HTML_TEMPLATE`. |
-| Camera presets                            | `setCam(...)` / the `*Btn.addEventListener` block.   |
-
-After any Python edit, rerun `uv run python build_interactive.py`.
-
----
-
-## Legacy artifacts
-
-These predate the interactive page and are kept for reference:
-
-- `line_search_plot.py` → `line_search_plot.png`
-  A static 2D contour plot styled after the original reference image
-  (`1000030164.png`). Run: `uv run python line_search_plot.py`.
-
-- `line_search_animation.py` → `line_search_animation.gif`
-  A 3D matplotlib animation saved as a GIF. Shares the same backtracking
-  logic but the camera angle is baked in. Run:
-  `uv run python line_search_animation.py`.
-
-Neither is needed by `build_interactive.py`. You can delete both scripts and
-their outputs if you only want the interactive page.
-
----
